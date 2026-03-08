@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>8 марта</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ffd6e7,#ffe8cc,#fff3b0);
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+font-size:40px;
+}
+
+.flower{
+font-size:35px;
+margin-top:10px;
+}
+
+.fall{
+position:absolute;
+top:-10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>С 8 Марта 🌸</h1>
+<p>Best Friends</p>
+<div class="flower">🌷🌸🌹🌼</div>
+</div>
+
+<script>
+
+const flowers=["🌸","🌷","🌹","🌼","💐"];
+
+function createFlower(){
+const f=document.createElement("div");
+f.classList.add("fall");
+f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=(Math.random()*20+20)+"px";
+f.style.animationDuration=(Math.random()*4+3)+"s";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{f.remove()},7000);
+}
+
+setInterval(createFlower,300);
+
+</script>
+
+</body>
+</html>
